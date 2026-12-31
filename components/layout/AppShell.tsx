@@ -6,28 +6,25 @@ import { usePathname } from 'next/navigation';
 import {
   Activity,
   AlertOctagon,
+  BellRing,
   Bug,
   FileBarChart2,
-  Gauge,
   History,
   LayoutDashboard,
   Menu,
   Moon,
-  Search,
   Settings,
   Shield,
-  ShieldAlert,
   Sun,
   X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/components/theme/ThemeProvider';
+import { useFrameworkSettings } from '@/components/settings/FrameworkSettingsProvider';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/search', label: 'Search', icon: Search },
-  { href: '/cve', label: 'CVE Explorer', icon: ShieldAlert },
-  { href: '/cvss', label: 'CVSS Scores', icon: Gauge },
+  { href: '/alerts', label: 'Alerts', icon: BellRing },
   { href: '/epss', label: 'EPSS Likelihood', icon: Activity },
   { href: '/cwe', label: 'Weaknesses', icon: Bug },
   { href: '/kev', label: 'Active Exploits', icon: AlertOctagon },
@@ -38,6 +35,14 @@ const NAV_ITEMS = [
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const { settings } = useFrameworkSettings();
+
+  const visibleItems = NAV_ITEMS.filter((item) => {
+    if (item.href === '/history' && !settings.showHistory) return false;
+    if (item.href === '/reports' && !settings.showReports) return false;
+    return true;
+  });
+
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -45,7 +50,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav className="flex-1 overflow-y-auto px-3.5 py-5 space-y-1">
-      {NAV_ITEMS.map((item) => {
+      {visibleItems.map((item) => {
         const Icon = item.icon;
         const active = isActive(item.href);
         return (

@@ -6,6 +6,8 @@ export interface FrameworkSettings {
   owasp: boolean;
   mitreAttack: boolean;
   iso27001: boolean;
+  showHistory: boolean;
+  showReports: boolean;
 }
 
 interface FrameworkSettingsContextValue {
@@ -18,6 +20,8 @@ const DEFAULT_SETTINGS: FrameworkSettings = {
   owasp: true,
   mitreAttack: true,
   iso27001: true,
+  showHistory: false,
+  showReports: false,
 };
 
 const STORAGE_KEY = 'vulnintel_framework_settings_v1';
@@ -40,6 +44,8 @@ export function FrameworkSettingsProvider({ children }: { children: React.ReactN
           owasp: typeof parsed.owasp === 'boolean' ? parsed.owasp : true,
           mitreAttack: typeof parsed.mitreAttack === 'boolean' ? parsed.mitreAttack : true,
           iso27001: typeof parsed.iso27001 === 'boolean' ? parsed.iso27001 : true,
+          showHistory: typeof parsed.showHistory === 'boolean' ? parsed.showHistory : false,
+          showReports: typeof parsed.showReports === 'boolean' ? parsed.showReports : false,
         });
       }
     } catch {

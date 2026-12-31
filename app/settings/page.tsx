@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Crosshair, Globe, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { Crosshair, FileBarChart2, Globe, History, Moon, ShieldCheck, Sun } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -145,6 +145,63 @@ export default function SettingsPage() {
                     checked={enabled}
                     onChange={() => toggleSetting(item.key)}
                     label={`Toggle ${item.title}`}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
+
+      {/* Sidebar Menu Visibility */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Sidebar Menu Visibility</CardTitle>
+          <CardDescription>
+            Show or hide optional pages in the left sidebar menu. Hidden pages can still be re-enabled anytime here.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {[
+            {
+              key: 'showHistory' as const,
+              title: 'History',
+              description: 'Show past vulnerability scans saved in your browser.',
+              icon: History,
+            },
+            {
+              key: 'showReports' as const,
+              title: 'Reports',
+              description: 'Show the CSV & PDF report export page in the sidebar.',
+              icon: FileBarChart2,
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            const enabled = settings[item.key];
+            return (
+              <div
+                key={item.key}
+                className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-5"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shrink-0">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-base font-bold font-heading text-[var(--text-primary)]">
+                      {item.title}
+                    </div>
+                    <div className="text-sm text-[var(--text-muted)]">{item.description}</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    {enabled ? 'Shown' : 'Hidden'}
+                  </span>
+                  <GlassSwitch
+                    checked={enabled}
+                    onChange={() => toggleSetting(item.key)}
+                    label={`Toggle ${item.title} in sidebar`}
                   />
                 </div>
               </div>
